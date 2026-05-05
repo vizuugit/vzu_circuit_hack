@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="200" height="80" fill="none">
+  <!-- VZU em estilo monoespaçado/terminal -->
+  
+  <!-- Brackets decorativos -->
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <path d="M 8 10 L 4 10 L 4 70 L 8 70" stroke-linecap="square" />
+    <path d="M 192 10 L 196 10 L 196 70 L 192 70" stroke-linecap="square" />
+  </g>
+  
+  <!-- Letras VZU -->
+  <g fill="currentColor" font-family="'JetBrains Mono', 'Fira Code', monospace" font-weight="900">
+    <text x="100" y="50" text-anchor="middle" font-size="38" letter-spacing="6">VZU</text>
+  </g>
+  
+  <!-- Sublinha + tag -->
+  <line x1="40" y1="58" x2="160" y2="58" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+  <text x="100" y="70" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6" letter-spacing="3" fill="currentColor" opacity="0.6">VECTOR ZEN UNDERGROUND</text>
+  
+  <!-- Cursor blink decorativo -->
+  <rect x="170" y="42" width="2" height="10" fill="currentColor">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+  </rect>
+</svg>

@@ -1,0 +1,30 @@
+# NUI build dependencies — server owners cloning the repo can rebuild
+# via `cd nui && npm install && npm run build`, but the npm cache
+# itself shouldn't be tracked.
+nui/node_modules/
+
+# We DO ship `nui/dist/` in the repo so the resource works out of the
+# box after a clone, with no Node toolchain required.
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+thumbs.db
+*~
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local backups (e.g. *_original.png from past compression rounds)
+*.bak
+*_backup.*
+*_original.*
+
+# Local environment files (no real secrets ship in this repo, but keep
+# `.env*` ignored as a safety rail for forks).
+.env
+.env.local
+.env.*.local

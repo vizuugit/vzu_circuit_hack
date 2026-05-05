@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body, #root {
+  font-family: 'Fira Code', 'JetBrains Mono', 'Courier New', ui-monospace, monospace;
+  color: #C0FFC0;
+  font-feature-settings: 'liga' 0;  /* keep characters readable; ligatures look weird in HUDs */
+}
+
+/* Hide native scrollbars across the NUI surface. */
+::-webkit-scrollbar { display: none; }
+
+/* Disable native context menu so right-click can drive piece rotation. */
+body { -webkit-touch-callout: none; }
+
+/* CSS variables that mirror the Tailwind palette — used by inline styles and
+   keyframe declarations that can't reach Tailwind tokens. */
+:root {
+  --vzu-bg:            #0A0F0A;
+  --vzu-surface:       #0F1A0F;
+  --vzu-panel:         #0D140D;
+  --vzu-panel-border:  #1F2F1F;
+  --vzu-green:         #00FF41;
+  --vzu-green-dim:     #00AA2A;
+  --vzu-green-bright:  #80FF80;
+  --vzu-red:           #FF3333;
+  --vzu-text:          #C0FFC0;
+  --vzu-text-dim:      #608060;
+  --vzu-text-muted:    #3A4A3A;
+}
+
+/* Pulse applied to a CircuitTile's outer wrapper when the tile is part of
+   the closed A→B path. Animating `filter` keeps the bloom at the tile
+   silhouette without re-rendering inner SVG paths. */
+@keyframes vzu-pulse-connected {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(0, 255, 65, 0.85)); }
+  50%      { filter: drop-shadow(0 0 22px rgba(0, 255, 65, 1.0)); }
+}
+.tile-connected-glow { animation: vzu-pulse-connected 1.2s ease-in-out infinite; }
+
+/* "Energy flowing" effect: paint a brightness + drop-shadow pulse on the
+   connected tile's PipeRenderer wrapper so the path visually surges. Slower
+   rhythm than the endpoint pulse so the layered animations don't fight. */
+@keyframes vzu-energy-flow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.6)) brightness(1); }
+  50%      { filter: drop-shadow(0 0 22px rgba(128, 255, 128, 1)) brightness(1.35); }
+}
+.tile-connected-flow { animation: vzu-energy-flow 1.5s ease-in-out infinite; }
+
+/* Endpoint circle pulse — applied per <circle> when the renderer is
+   `glow=true`. transform-box: fill-box pivots scale around the circle's
+   own bbox centre, not the SVG viewport. */
+@keyframes vzu-endpoint-pulse {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.15); }
+}
+.endpoint-connected {
+  animation: vzu-endpoint-pulse 0.8s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* Inner electric border on connected tiles — combines with the flow pulse
+   above to make the tile silhouette read as "alive". */
+@keyframes vzu-border-electric {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(0, 255, 65, 0.20); }
+  50%      { box-shadow: inset 0 0 0 2px rgba(128, 255, 128, 0.65); }
+}
+.tile-border-electric { animation: vzu-border-electric 1.2s ease-in-out infinite; }
+
+/* Subtle CRT-style scanline overlay used by panel surfaces. */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 65, 0.025) 0px,
+    rgba(0, 255, 65, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* Soft glassy surface used by overlays / modals (prepare, result). */
+.glass {
+  background: rgba(13, 20, 13, 0.78);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(0, 255, 65, 0.20);
+}
+
+/* Common text shadows for terminal accents. */
+.glow-green       { text-shadow: 0 0 8px rgba(0, 255, 65, 0.7); }
+.glow-green-soft  { text-shadow: 0 0 4px rgba(0, 255, 65, 0.5); }
+.glow-red         { text-shadow: 0 0 8px rgba(255, 51, 51, 0.7); }
+
+/* Caret used in TerminalLog. */
+.cursor-block::after {
+  content: '\2588';      /* full block █ */
+  margin-left: 4px;
+  animation: cursor-blink 1.0s steps(1, end) infinite;
+  color: var(--vzu-green);
+}
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* The whole NUI sits inside the floating tablet. We paint NO global sheen
+   behind it — TabletContainer is responsible for its own backdrop. Leaving
+   #root transparent means the GTA scene shows through, which TabletContainer
+   then dims with `backdrop-blur-md bg-black/55`. */
+
+/* ----- CRT overlays (only painted while the playing phase is mounted) ----- */
+
+@keyframes vzu-scanlines-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 4px; }
+}
+
+/* CRT overlays are anchored INSIDE the tablet screen area (which has
+   overflow: hidden), not the viewport — `position: absolute` makes them
+   honour their nearest positioned ancestor. The earlier `position: fixed`
+   tied them to the viewport, so the scanlines were painting all over the
+   GTA scene outside the tablet bezel. */
+.scan-lines-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 65, 0.04) 0px,
+    rgba(0, 255, 65, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  animation: vzu-scanlines-drift 8s linear infinite;
+}
+
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}
+
+/* Repeating circuit pattern behind the playing surface. The SVG itself is
+   coloured via currentColor; we set color on a wrapper to tint it. */
+.bg-circuit-pattern {
+  background-color: #0A0F0A;
+  background-image: url('./assets/bg_circuit_pattern.svg');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}

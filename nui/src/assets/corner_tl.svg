@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+  <!-- Corner bracket cyberpunk style -->
+  <path d="M 1 12 L 1 1 L 12 1" stroke-linecap="square" />
+  <path d="M 4 16 L 4 4 L 16 4" stroke-linecap="square" stroke-width="0.8" opacity="0.5" />
+  <!-- Tick mark decorativo -->
+  <line x1="1" y1="6" x2="3" y2="6" stroke-width="1" />
+  <line x1="6" y1="1" x2="6" y2="3" stroke-width="1" />
+  <!-- Ponto característico -->
+  <circle cx="1" cy="1" r="1" fill="currentColor" stroke="none" />
+</svg>

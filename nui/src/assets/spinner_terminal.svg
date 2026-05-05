@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+  <!-- Caixa externa -->
+  <rect x="2" y="2" width="20" height="20" rx="1" stroke-linecap="square" />
+  
+  <!-- Linhas internas tipo "scan" -->
+  <line x1="6" y1="8" x2="14" y2="8" stroke-width="1" opacity="0.6">
+    <animate attributeName="x2" values="6;18;6" dur="2s" repeatCount="indefinite" />
+  </line>
+  <line x1="6" y1="12" x2="18" y2="12" stroke-width="1" opacity="0.6">
+    <animate attributeName="x2" values="18;6;18" dur="2s" repeatCount="indefinite" />
+  </line>
+  <line x1="6" y1="16" x2="12" y2="16" stroke-width="1" opacity="0.6">
+    <animate attributeName="x2" values="12;18;12" dur="2s" repeatCount="indefinite" />
+  </line>
+  
+  <!-- Pontos canto -->
+  <circle cx="3" cy="3" r="0.5" fill="currentColor" stroke="none" />
+  <circle cx="21" cy="3" r="0.5" fill="currentColor" stroke="none" />
+  <circle cx="3" cy="21" r="0.5" fill="currentColor" stroke="none" />
+  <circle cx="21" cy="21" r="0.5" fill="currentColor" stroke="none" />
+</svg>

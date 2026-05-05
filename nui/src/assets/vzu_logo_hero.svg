@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200" fill="none">
+  <!-- Logo VZU hero version - mais elaborada -->
+  
+  <!-- Frame externo -->
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <path d="M 8 8 L 8 30" stroke-linecap="square" />
+    <path d="M 8 8 L 30 8" stroke-linecap="square" />
+    <path d="M 392 8 L 370 8" stroke-linecap="square" />
+    <path d="M 392 8 L 392 30" stroke-linecap="square" />
+    <path d="M 392 192 L 392 170" stroke-linecap="square" />
+    <path d="M 392 192 L 370 192" stroke-linecap="square" />
+    <path d="M 8 192 L 30 192" stroke-linecap="square" />
+    <path d="M 8 192 L 8 170" stroke-linecap="square" />
+  </g>
+  
+  <!-- Linhas decorativas tipo "circuito" -->
+  <g stroke="currentColor" stroke-width="0.5" opacity="0.4" fill="none">
+    <line x1="20" y1="20" x2="80" y2="20" />
+    <line x1="320" y1="20" x2="380" y2="20" />
+    <line x1="20" y1="180" x2="80" y2="180" />
+    <line x1="320" y1="180" x2="380" y2="180" />
+    
+    <!-- Pontos de junção -->
+    <circle cx="80" cy="20" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="320" cy="20" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="80" cy="180" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="320" cy="180" r="1.5" fill="currentColor" stroke="none" />
+  </g>
+  
+  <!-- Prefix terminal -->
+  <text x="60" y="80" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="20" fill="currentColor" opacity="0.7">&gt;_</text>
+  
+  <!-- VZU letras grandes -->
+  <text x="200" y="115" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-weight="900" font-size="72" letter-spacing="12" fill="currentColor">VZU</text>
+  
+  <!-- Cursor blinking -->
+  <rect x="320" y="80" width="3" height="40" fill="currentColor">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+  </rect>
+  
+  <!-- Linha divisória -->
+  <line x1="100" y1="135" x2="300" y2="135" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+  
+  <!-- Tagline -->
+  <text x="200" y="155" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="6" fill="currentColor" opacity="0.7">VECTOR ZEN UNDERGROUND</text>
+  
+  <!-- Sub-tagline -->
+  <text x="200" y="170" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6" letter-spacing="4" fill="currentColor" opacity="0.4">// PREMIUM FIVEM SCRIPTS //</text>
+</svg>

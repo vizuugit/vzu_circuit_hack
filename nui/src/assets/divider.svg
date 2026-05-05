@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 8" width="200" height="8" fill="none" stroke="currentColor" stroke-width="0.5">
+  <!-- Divisor horizontal estilo terminal com decoração -->
+  
+  <line x1="0" y1="4" x2="80" y2="4" opacity="0.6" />
+  <line x1="120" y1="4" x2="200" y2="4" opacity="0.6" />
+  
+  <!-- Diamante central -->
+  <path d="M 95 4 L 100 1 L 105 4 L 100 7 Z" fill="currentColor" stroke="none" opacity="0.8" />
+  
+  <!-- Tickmarks -->
+  <line x1="10" y1="2" x2="10" y2="6" opacity="0.5" />
+  <line x1="40" y1="2" x2="40" y2="6" opacity="0.5" />
+  <line x1="70" y1="2" x2="70" y2="6" opacity="0.5" />
+  <line x1="130" y1="2" x2="130" y2="6" opacity="0.5" />
+  <line x1="160" y1="2" x2="160" y2="6" opacity="0.5" />
+  <line x1="190" y1="2" x2="190" y2="6" opacity="0.5" />
+</svg>
